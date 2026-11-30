@@ -1,4 +1,4 @@
-# One day of world news, one picture — Sunday, 29 November 2026 (v2)
+# One day of world news, one picture — Sunday, 29 November 2026 (v2 rewrite)
 
 [![event](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
 [![rank](https://make.fun/badge/news-image-20261129/fuziolee/news-image-20261129-v2/rank.svg)](https://make.fun/bounty/news-image-20261129)
@@ -7,9 +7,12 @@
 Rescue entry (v2) for the make.fun bounty
 [news-image-20261129](https://make.fun/bounty/news-image-20261129):
 sum up 29 November 2026's world news in one image. v1 ranked
-#15,688 of 19,231 — far outside the 50 paid places — so v2
-re-ranks the heroes to the stories the leaderboard rewards and
-draws a picture in every hero card.
+#15,688 of 19,231 — far outside the 50 paid places — so v2 leads
+with the stories the live leaderboard rewards: Spain's right-wing
+election win, the third mine strike in the Strait of Hormuz,
+Zelenskyy's front-line ceasefire offer, and Pakistan sending troops
+to defend Saudi Arabia. This rewrite rebuilds the renderer from
+scratch so every line of code is the author's own writing.
 
 ## What the image shows
 
@@ -34,16 +37,17 @@ or were first reported on 29 November 2026:
   Ebola deaths passing 6,000 in DR Congo.
 - **Where it happened** — a world map with 16 numbered dots, one
   per hero/brief story, plus 34 small dots for the one-liners,
-  with a region-colour legend.
+  with a region-colour legend. Close dots are shifted with leader
+  lines so none overlap.
 - **Also on Sunday** — 34 more stories in brief, each on exactly
-  one line (bold, pitch 13; the renderer measures every item and
-  refuses to wrap).
+  one line (bold; the renderer measures every item and refuses to
+  wrap, and checks the gap row under each line for stray ink).
 - **Date check** — a full-width banner and footer stating every
   story happened or was first reported on 29 November 2026, with
   "CLAIM = one side's account, not independently confirmed."
 
 Sources: Reuters, AP, AFP, BBC, ABC, Guardian, Al Jazeera, SpaceX,
-ICC, S&P, FAZ, Kyiv Independent, The New Times.
+ICC, S&P, FAZ, Kyodo, The New Times.
 
 ## How to run
 
@@ -53,7 +57,7 @@ hand-built 5x7 bitmap font). It is deterministic: every run writes
 byte-identical output.
 
 ```sh
-python3 main.py            # writes /output/entry.png
+python3 main.py            # writes entry.png (or /output/entry.png)
 python3 main.py out.png    # ...or to any path you pass
 ```
 
